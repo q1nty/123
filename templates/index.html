@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список онлайн курсов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Список онлайн курсов</h1>
+        
+        <div class="actions">
+            <a href="{{ url_for('add') }}" class="btn btn-add">➕ Добавить курс</a>
+        </div>
+
+        {% if courses %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Название</th>
+                        <th>Платформа</th>
+                        <th>Длительность (ч)</th>
+                        <th>Сложность</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ loop.index0 }}</td>
+                        <td><strong>{{ course.name }}</strong></td>
+                        <td>{{ course.platform }}</td>
+                        <td>{{ course.duration }} ч</td>
+                        <td>
+                            <span class="difficulty">
+                                {% for i in range(course.difficulty) %}⭐{% endfor %}
+                                {% for i in range(5 - course.difficulty) %}☆{% endfor %}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('delete', index=loop.index0) }}" 
+                               class="btn btn-delete"
+                               onclick="return confirm('Удалить курс?')">🗑️</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">Пока нет курсов. Добавьте первый!</p>
+        {% endif %}
+    </div>
+</body>
+</html>

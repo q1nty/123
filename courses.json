@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Python для начинающих",
+    "platform": "Stepik",
+    "duration": 40,
+    "difficulty": 2
+  },
+  {
+    "name": "Web-разработка на Flask",
+    "platform": "YouTube",
+    "duration": 25,
+    "difficulty": 3
+  },
+  {
+    "name": "Машинное обучение",
+    "platform": "Coursera",
+    "duration": 80,
+    "difficulty": 5
+  }
+]
